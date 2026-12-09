@@ -4,6 +4,7 @@ import { DataPersistenceBanner } from "./DataPersistenceBanner";
 import { LogoutButton } from "./LogoutButton";
 import { NavLinks } from "./NavLinks";
 import { ThemeToggle } from "./ThemeToggle";
+import { ViewModeToggle } from "./ViewModeToggle";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -22,6 +23,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <NavLinks />
         </div>
         <div className="ml-auto flex items-center gap-0.5">
+          <ViewModeToggle />
           <ThemeToggle />
           <LogoutButton />
         </div>

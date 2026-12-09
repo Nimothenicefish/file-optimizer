@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/shared/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { ASSET_VERSION } from "@/lib/asset-version";
+import { VIEW_MODE_SCRIPT } from "@/lib/viewMode";
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -51,6 +52,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="app-backdrop min-h-full">
+        {/* Vue ordinateur choisie dans l'app (avant l'affichage). */}
+        <script dangerouslySetInnerHTML={{ __html: VIEW_MODE_SCRIPT }} />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <TooltipProvider delayDuration={250}>
             {children}
