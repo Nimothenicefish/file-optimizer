@@ -42,15 +42,14 @@ services:
     # "cpus" (quota CFS, NanoCPUs) échoue sur certains DSM/NAS dont le noyau
     # n'a pas CONFIG_CFS_BANDWIDTH ("NanoCPUs can not be set..."). cpuset
     # utilise un contrôleur cgroup différent (bien plus universellement
-    # supporté) : épingle le conteneur sur un cœur précis plutôt que de lui
-    # donner un quota fractionnaire — garantit un cœur toujours libre pour
-    # DSM. Adapter le numéro de cœur si un autre conteneur l'utilise déjà.
-    # Vidéos : x265 sur un seul cœur compte plusieurs heures par film (en
-    # priorité minimale, nice 19 / ionice idle). Choix volontaire : la
-    # stabilité du NAS passe avant la vitesse. Donner plusieurs cœurs (ex:
-    # "0-1") accélère l'encodage — x265 s'adapte automatiquement au nombre de
-    # cœurs de ce cpuset — mais en laisse moins à DSM.
-    cpuset: "0"
+    # supporté) : épingle le conteneur sur des cœurs précis plutôt que de lui
+    # donner un quota fractionnaire. Sur un NAS à 4 cœurs, "2,3" garde les
+    # cœurs 0 et 1 toujours libres pour DSM (sur un NAS à 2 cœurs : "0").
+    # Vidéos : l'encodage x265 peut prendre plusieurs heures par film (en
+    # priorité minimale, nice 19 / ionice idle). x265 s'adapte
+    # automatiquement au nombre de cœurs de ce cpuset : un seul cœur ("3")
+    # ménage davantage le NAS, mais rallonge l'encodage.
+    cpuset: "2,3"
     # Garde-fou supplémentaire (fork bomb, bug de sous-processus en boucle) —
     # le worker ne traite qu'un job (une photo ou une vidéo) à la fois.
     pids_limit: 64
